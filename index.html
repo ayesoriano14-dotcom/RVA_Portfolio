@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #020617);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+}
+
+/* ANIMATED BACKGROUND */
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* GLOW LIGHTS */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,182,193,0.25), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(173,216,255,0.25), transparent 40%);
+    z-index: -1;
+}
+
+/* SLIDES */
+.slide {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+.active { display: flex; }
+
+/* CARD (GLASS + GLOW) */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 55px;
+    border-radius: 30px;
+    max-width: 1000px;
+    width: 95%;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    box-shadow: 
+        0 25px 80px rgba(0,0,0,0.7),
+        0 0 40px rgba(147,197,253,0.2);
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* TITLES (GRADIENT TEXT) */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    background: linear-gradient(90deg,#f9a8d4,#93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #fff;
+}
+
+/* SUBTEXT */
+.activity-name {
+    color: #93c5fd;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    max-height: 620px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* CAPTION */
+.caption {
+    margin-top: 15px;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.7;
+    font-size: 18px; /* was 16px */
+}
+
+/* PROFILE */
+.profile {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 4px solid #93c5fd;
+    box-shadow: 0 0 25px rgba(147,197,253,0.5);
+}
+
+/* SOCIALS */
+.socials p {
+    color: white;
+    margin: 8px 0;
+    font-size: 18px; /* was 15px */
+}
+
+.socials i {
+    color: #93c5fd;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* TOC */
+.toc {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.toc-item {
+    padding: 12px;
+    margin: 6px 0;
+    border-left: 4px solid #93c5fd;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+    border-radius: 6px;
+}
+
+.toc-item:hover {
+    background: rgba(147,197,253,0.15);
+    transform: translateX(8px);
+}
+
+/* SMALL TEXT */
+.hint {
+    font-size: 12px;
+    opacity: 0.5;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div class="slide active">
+<div class="card">
+<h1>My Artwork's Portfolio</h1>
+<p class="caption">A collection of my works, creativity, and growth.</p>
+<p class="hint">(Click anywhere)</p>
+</div>
+</div>
+
+<!-- PROFILE -->
+<div class="slide">
+<div class="card">
+<img src="RVA_ACTIVITIES/PFP.jpg" class="profile">
+<h2>Ayesha Heart J. Soriano</h2>
+<p style="color:white;">BSIT - 2A</p>
+
+<div class="socials">
+<p><i class="fa-solid fa-phone"></i> 09928087074</p>
+<p><i class="fa-brands fa-instagram"></i> @goshiieee_esha</p>
+<p><i class="fa-brands fa-facebook"></i> Ayesha Soriano</p>
+</div>
+</div>
+</div>
+
+<!-- TOC -->
+<div class="slide">
+<div class="card">
+<h2>Table of Contents</h2>
+
+<div class="toc">
+
+<!-- ARTIST STATEMENT -->
+<div class="toc-item" onclick="goTo(3)">
+✔ Artist Statement
+</div>
+
+<!-- MODULE DROPDOWN -->
+<div class="toc-item" onclick="toggleModules()" id="moduleToggle">
+✔ Module Outputs ▼
+</div>
+
+<!-- HIDDEN MODULE LIST -->
+<div id="moduleList" style="display:none; margin-left:15px;">
+
+<div class="toc-item" onclick="goTo(4)">— Module 1</div>
+<div class="toc-item" onclick="goTo(5)">— Module 2</div>
+<div class="toc-item" onclick="goTo(6)">— Module 3</div>
+<div class="toc-item" onclick="goTo(7)">— Module 4</div>
+<div class="toc-item" onclick="goTo(8)">— Module 5</div>
+<div class="toc-item" onclick="goTo(9)">— Module 6–7</div>
+<div class="toc-item" onclick="goTo(10)">— Module 8</div>
+<div class="toc-item" onclick="goTo(11)">— Module 9</div>
+<div class="toc-item" onclick="goTo(12)">— Module 10</div>
+<div class="toc-item" onclick="goTo(13)">— Module 11</div>
+
+</div>
+
+</div>
+
+<p class="hint">(Click to explore)</p>
+</div>
+</div>
+
+<!-- ARTIST STATEMENT (FULL RESTORED) -->
+<div class="slide">
+<div class="card">
+<h2>Artist Statement</h2>
+<p class="caption">
+Art, for me, is a way to express feelings and ideas that are sometimes difficult to explain using words alone. Throughout this subject, I realized how different techniques and styles can turn simple concepts into meaningful visual stories. I especially enjoyed working with photography, where I experimented with natural light to create mood and depth in my images. I discovered how lighting can completely change the emotion of a photo and make it more powerful and expressive.
+
+At the same time, I explored digital tools that allowed me to combine creativity with technology. From creating collages to designing digital posters and infographics, I learned how modern tools can enhance artistic expression. Each module pushed me to think more creatively, try new approaches, and improve my skills step by step.
+
+Overall, this experience helped me grow not only as a student but also as an artist. I became more confident in sharing my ideas and more open to exploring different techniques. My works reflect my journey of learning, creativity, and self-expression.
+</p>
+</div>
+</div>
+
+<!-- MODULES (UNCHANGED CONTENT) -->
+<div class="slide"><div class="card">
+<h2>Module 1</h2>
+<div class="activity-name">Digital Collage</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 1.png">
+<p class="caption">The digital world surrounding me and shaping who I am.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 2</h2>
+<div class="activity-name">Observational Drawing</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 2.jpg">
+<p class="caption">A practice of seeing deeper and understanding details through drawing.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 3</h2>
+<div class="activity-name">Abstract Composition</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 3.jpg">
+<p class="caption">An expression of thoughts and emotions beyond realistic forms.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 4</h2>
+<div class="activity-name">Transformation Series</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 4.jpg">
+<p class="caption">One idea transformed into different creative possibilities.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 5</h2>
+<div class="activity-name">Pattern Design</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 5.jpg">
+<p class="caption">A cultural pattern inspired by T’nalak with a modern touch.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 6–7</h2>
+<div class="activity-name">Drawing or Painting Artwork</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 6-7.jpg">
+<p class="caption">A calm sunset scene that reflects peace, balance, and quiet reflection.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 8</h2>
+<div class="activity-name">Digital Poster</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 8.png">
+<p class="caption">A visual reminder to stay aware and protected in the online world.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 9</h2>
+<div class="activity-name">Photo Narrative Series (3 photos)</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 9.png">
+<p class="caption">Simple everyday moments turned into a meaningful story.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 10</h2>
+<div class="activity-name">Infographic (IT Topic)</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 10.png">
+<p class="caption">Understanding programming through simple and clear visuals.</p>
+</div></div>
+
+<div class="slide"><div class="card">
+<h2>Module 11</h2>
+<div class="activity-name">Meme Series Creation</div>
+<img src="RVA_ACTIVITIES/ACTIVITY 11.png">
+<p class="caption">A relatable take on distractions and real-life priorities.</p>
+</div></div>
+
+<!-- END -->
+<div class="slide">
+<div class="card">
+<h1>Thank You for Listening</h1>
+<p class="caption">This portfolio reflects my creativity and growth.</p>
+</div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(i){
+    slides.forEach(s => s.classList.remove("active"));
+    slides[i].classList.add("active");
+}
+
+function nextSlide(){
+    current = (current + 1) % slides.length;
+    showSlide(current);
+}
+
+function prevSlide(){
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+}
+
+/* CLICK NAVIGATION */
+document.addEventListener("mousedown", function(e){
+
+    // ignore TOC clicks
+    if(e.target.classList.contains("toc-item")) return;
+
+    // LEFT CLICK = NEXT
+    if(e.button === 0){
+        nextSlide();
+    }
+
+    // RIGHT CLICK = PREVIOUS
+    else if(e.button === 2){
+        e.preventDefault();
+        prevSlide();
+    }
+});
+
+/* disable right-click menu */
+document.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+});
+
+/* TOC NAVIGATION */
+function goTo(i){
+    current = i;
+    showSlide(current);
+}
+
+function toggleModules(){
+    const list = document.getElementById("moduleList");
+    const toggle = document.getElementById("moduleToggle");
+
+    if(list.style.display === "none"){
+        list.style.display = "block";
+        toggle.innerHTML = "✔ Module Outputs ▲";
+    } else {
+        list.style.display = "none";
+        toggle.innerHTML = "✔ Module Outputs ▼";
+    }
+}
+</script>
+
+</body>
+</html>
